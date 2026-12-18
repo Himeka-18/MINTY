@@ -1,0 +1,887 @@
+/* ==================== カラー変数（やわらかマットデザイン） ==================== */
+:root {
+  --bg-body: #EFECE6;         /* 温かみのあるサンドアイボリー */
+  --bg-surface: #FAF9F6;      /* やさしいオフホワイト */
+  --bg-subtle: #E5E1D8;       /* 落ち着いたグレージュ */
+  --bg-input: #F2EFE9;        /* 入力欄のやわらかい背景 */
+  --border-color: #DFDBD2;    /* 目立たない穏やかな境界線 */
+  --text-main: #2C2A29;       /* 真っ黒ではないチャコールブラウン */
+  --text-muted: #6E6A65;      /* 読みやすいウォームグレー */
+  --accent: #3D7A74;          /* 落ち着いたセージグリーン */
+  --accent-hover: #2F615C;
+  --accent-soft: #E3EFEA;
+  --danger: #C85A53;
+  --income: #3D7A74;
+  --expense: #C85A53;
+  --radius-xl: 22px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 10px;
+}
+
+[data-theme="dark"] {
+  --bg-body: #181716;         /* 深いウォームチャコール */
+  --bg-surface: #22211F;      /* 落ち着いたダークブラウン系グレー */
+  --bg-subtle: #2C2A27;
+  --bg-input: #292724;
+  --border-color: #36332F;
+  --text-main: #F0EDE8;
+  --text-muted: #A39E96;
+  --accent: #5BA39B;
+  --accent-hover: #6EB8B0;
+  --accent-soft: #223633;
+  --danger: #E0756E;
+  --income: #5BA39B;
+  --expense: #E0756E;
+}
+
+/* ==================== 基本リセット＆フォント ==================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.65;
+  font-size: 15px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 18px 72px;
+}
+
+/* ==================== ヘッダー ==================== */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  padding: 0 4px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  color: var(--accent);
+}
+
+.brand h1 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-btn {
+  background: var(--bg-surface);
+  border: none;
+  color: var(--text-main);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.icon-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+[data-theme="light"] .icon-moon { display: none; }
+[data-theme="dark"] .icon-sun { display: none; }
+
+/* ==================== タブナビゲーション ==================== */
+.tab-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  background: var(--bg-subtle);
+  padding: 7px;
+  border-radius: var(--radius-xl);
+  margin-bottom: 24px;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 10px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-btn svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.tab-btn.active {
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* ==================== カード＆レイアウト（枠線レス・やわらか角丸） ==================== */
+.card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  margin-bottom: 18px;
+}
+
+.hero-card {
+  background: var(--accent-soft);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.card-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.inline-icon {
+  width: 17px;
+  height: 17px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.card-value {
+  font-size: 1.95rem;
+  font-weight: 800;
+  margin: 6px 0;
+  letter-spacing: -0.01em;
+}
+
+.card-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.accent-text {
+  color: var(--accent);
+}
+
+/* ==================== 電子マネー残高・クレカ枠 ==================== */
+.account-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-input);
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+}
+
+.account-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* ==================== プログレスバー ==================== */
+.budget-numbers {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: var(--bg-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.35s ease, background-color 0.3s ease;
+}
+
+.progress-fill.danger {
+  background: var(--danger);
+}
+
+/* ==================== フォーム＆ボタン ==================== */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="month"],
+select {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-input);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+input:focus, select:focus {
+  border-color: var(--accent);
+  background: var(--bg-surface);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.form-grid button[type="submit"] {
+  grid-column: span 2;
+  margin-top: 4px;
+}
+
+.type-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--bg-input);
+  padding: 5px;
+  border-radius: var(--radius-md);
+}
+
+.radio-pill {
+  text-align: center;
+  cursor: pointer;
+}
+
+.radio-pill input {
+  display: none;
+}
+
+.radio-pill span {
+  display: block;
+  padding: 7px 6px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: all 0.15s;
+}
+
+.radio-pill input:checked + span {
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.btn {
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-soft {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.btn-soft:hover {
+  opacity: 0.85;
+}
+
+.btn-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.inline-form {
+  display: flex;
+  gap: 8px;
+}
+
+/* ==================== 履歴リスト（支払い方法バッジ付き） ==================== */
+.tx-list {
+  list-style: none;
+}
+
+.tx-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--border-color);
+  gap: 12px;
+}
+
+.tx-item:last-child {
+  border-bottom: none;
+}
+
+.tx-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tx-cat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tx-cat {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.method-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.method-badge svg {
+  width: 12px;
+  height: 12px;
+  color: var(--accent);
+}
+
+.tx-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.tx-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tx-amount {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.tx-amount.income { color: var(--income); }
+.tx-amount.expense { color: var(--expense); }
+
+.delete-btn {
+  background: var(--bg-input);
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.delete-btn:hover {
+  color: var(--danger);
+  background: var(--bg-subtle);
+}
+
+/* ==================== SVG金種グリッド＆お釣りSVG結果表示 ==================== */
+.smart-calc-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.result-box {
+  margin-top: 18px;
+  padding: 20px;
+  background: var(--accent-soft);
+  border-radius: var(--radius-lg);
+}
+
+.result-box.hidden {
+  display: none;
+}
+
+.result-title {
+  font-weight: 800;
+  font-size: 1.02rem;
+  margin-bottom: 10px;
+  color: var(--text-main);
+}
+
+.svg-breakdown-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px 0 16px;
+}
+
+.svg-chip-card {
+  background: var(--bg-surface);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.svg-chip-count {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.section-sub-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin: 18px 0 10px;
+}
+
+.money-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.bills-grid, .coins-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.money-item {
+  background: var(--bg-input);
+  border-radius: var(--radius-lg);
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+
+.money-svg-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  transition: transform 0.12s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.money-svg-btn:active {
+  transform: scale(0.92);
+}
+
+.money-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.count-badge {
+  font-weight: 800;
+  font-size: 0.98rem;
+  min-width: 40px;
+  text-align: center;
+}
+
+.minus-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.minus-btn:hover {
+  background: var(--bg-subtle);
+}
+
+/* ==================== トグルスイッチ・グラフ・その他 ==================== */
+.toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.toggle-row, .toggle-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-input);
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.chart-filters {
+  margin-bottom: 16px;
+  max-width: 220px;
+}
+
+.chart-box {
+  background: var(--bg-input);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+
+.chart-box h3 {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.input-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.file-label {
+  display: inline-block;
+  cursor: pointer;
+}
+
+/* ==================== モーダル（全履歴・初回チュートリアル） ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 23, 22, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-scroll-area {
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* チュートリアル専用 */
+.tutorial-steps-indicator {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.step-dot {
+  flex: 1;
+  text-align: center;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: var(--bg-input);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.step-dot.active {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.tutorial-pane {
+  display: none;
+  overflow-y: auto;
+}
+
+.tutorial-pane.active {
+  display: block;
+}
+
+.tutorial-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.tutorial-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.guide-illustration {
+  background: var(--bg-input);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.guide-illustration svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.guide-points {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+
+.tut-wallet-summary {
+  background: var(--accent-soft);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.tut-grid {
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 4px;
+  margin-bottom: 16px;
+}
+
+.tutorial-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  flex-wrap: wrap;
+}
+
+.hidden { display: none !important; }
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mb-12 { margin-bottom: 12px; }
+
+/* ==================== レスポンシブ（スマホ最適化） ==================== */
+@media (max-width: 650px) {
+  .app-container {
+    padding: 16px 12px 64px;
+  }
+
+  .card {
+    padding: 18px 16px;
+  }
+
+  .grid-2, .grid-3, .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid button[type="submit"] {
+    grid-column: span 1;
+  }
+
+  /* スマホのタブは「アイコン上・文字下」にして縦折り返しを防止 */
+  .tab-nav {
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .tab-btn {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 4px;
+  }
+
+  .tab-btn span {
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  /* 紙幣の3列がはみ出さないようSVGサイズと余白をスマホ向けに縮小 */
+  .bills-grid {
+    gap: 8px;
+  }
+
+  .bills-grid .money-item {
+    padding: 10px 4px;
+  }
+
+  .bills-grid svg {
+    width: 74px;
+    height: auto;
+  }
+
+  /* 硬貨グリッドの余白調整 */
+  .coins-grid {
+    gap: 8px;
+  }
+
+  .coins-grid .money-item {
+    padding: 10px 4px;
+  }
+
+  .money-controls {
+    gap: 6px;
+  }
+
+  .count-badge {
+    font-size: 0.88rem;
+    min-width: 32px;
+  }
+
+  /* お釣り計算の入力欄とボタンを押しやすく縦並びに */
+  .smart-calc-row {
+    flex-direction: column;
+  }
+}
